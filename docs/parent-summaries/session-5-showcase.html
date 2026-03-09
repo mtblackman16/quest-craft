@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quest Craft — Session 5: Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;700&family=Press+Start+2P&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ── Color Tokens ── */
+  :root {
+    --deep-stone: #1a1a2e;
+    --warm-stone: #2d2d44;
+    --torchlight: #e8a838;
+    --torch-glow: #f5e6c8;
+    --jello-green: #7ddf64;
+    --ember: #c44b2b;
+    --dim-text: #a89e8a;
+    --border-glow: rgba(232, 168, 56, 0.25);
+    --parchment: #f0e4cc;
+  }
+
+  /* ── Page Background with Vignette + Stone Noise ── */
+  body {
+    font-family: 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: var(--torch-glow);
+    line-height: 1.6;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    font-size: 15px;
+    min-height: 100vh;
+    background-color: var(--deep-stone);
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 0%, #2d2d44 0%, #1a1a2e 70%);
+  }
+
+  /* ── Torch Flicker Animation ── */
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.92; }
+  }
+
+  /* ── 1. Title Block ── */
+  .title-block {
+    text-align: center;
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+
+  .title-block .program-name {
+    font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--dim-text);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .title-block .session-number {
+    font-family: 'Cinzel Decorative', Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--torchlight);
+    line-height: 1.1;
+    animation: flicker 4s ease-in-out infinite;
+    margin-bottom: 8px;
+  }
+
+  .title-block .session-subtitle {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--torch-glow);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .title-block .meta {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    color: var(--dim-text);
+    line-height: 1.4;
+  }
+
+  /* ── Fading Gradient Divider ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(232, 168, 56, 0.5) 20%,
+      rgba(232, 168, 56, 0.5) 80%,
+      transparent 100%
+    );
+    margin: 0;
+  }
+
+  /* ── 2. The Hook ── */
+  .hook {
+    background: rgba(45, 45, 68, 0.6);
+    border: 1.5px solid var(--border-glow);
+    border-radius: 4px;
+    padding: 22px 20px;
+    margin: 28px 0;
+    text-align: center;
+    position: relative;
+  }
+
+  .hook::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid rgba(232, 168, 56, 0.08);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .hook .headline {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--torchlight);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .hook .supporting {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--torch-glow);
+    line-height: 1.5;
+  }
+
+  /* ── Section Headings (h2) with Ornamental Lines ── */
+  h2 {
+    font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--torchlight);
+    text-align: center;
+    margin: 40px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2::before,
+  h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+  }
+
+  h2::before {
+    background: linear-gradient(to right, transparent, rgba(232, 168, 56, 0.5));
+  }
+
+  h2::after {
+    background: linear-gradient(to left, transparent, rgba(232, 168, 56, 0.5));
+  }
+
+  /* ── Diamond Bullet List ── */
+  .quest-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .quest-list li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--torch-glow);
+  }
+
+  .quest-list li::before {
+    content: '\25C6';
+    position: absolute;
+    left: 0;
+    color: var(--torchlight);
+    font-size: 10px;
+    top: 11px;
+  }
+
+  .quest-list li + li {
+    margin-top: 4px;
+  }
+
+  .quest-list li strong {
+    color: var(--torch-glow);
+  }
+
+  /* ── Skill Cards (Stacked) ── */
+  .skill-card {
+    background: rgba(45, 45, 68, 0.4);
+    border-left: 3px solid var(--torchlight);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .skill-card .name {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--torchlight);
+    line-height: 1.3;
+  }
+
+  .skill-card .detail {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    color: #c4b8a0;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* ── Illuminate Connection ── */
+  .illuminate {
+    background: var(--parchment);
+    border: 1px solid #d4c4a0;
+    border-radius: 4px;
+    padding: 16px 18px;
+    color: #3a3020;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 24px;
+  }
+
+  .illuminate strong {
+    color: #6b4c1e;
+  }
+
+  .illuminate em {
+    font-style: italic;
+  }
+
+  /* ── Reflections Section ── */
+  .reflections {
+    background: rgba(45, 45, 68, 0.5);
+    border: 1px solid var(--border-glow);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+
+  .reflections .kid {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    color: var(--torch-glow);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .reflections .kid:last-child {
+    margin-bottom: 0;
+  }
+
+  .reflections .kid strong {
+    color: var(--torchlight);
+    font-weight: 600;
+  }
+
+  /* ── Photo Section ── */
+  .photo-section {
+    margin: 28px 0;
+    text-align: center;
+  }
+
+  .photo-section img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 6px;
+    border: 2px solid var(--border-glow);
+    display: block;
+    margin: 0 auto;
+  }
+
+  .photo-section .photo-caption {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    color: var(--dim-text);
+    font-style: italic;
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+
+  /* ── Closing Quote ── */
+  .closing-quote {
+    position: relative;
+    font-style: italic;
+    color: var(--torch-glow);
+    text-align: center;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 8px 32px;
+    margin: 28px 0;
+  }
+
+  .closing-quote::before {
+    content: '\201C';
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 48px;
+    font-style: normal;
+    color: rgba(232, 168, 56, 0.3);
+    position: absolute;
+    top: -12px;
+    left: 2px;
+    line-height: 1;
+  }
+
+  .closing-quote::after {
+    content: '\201D';
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 48px;
+    font-style: normal;
+    color: rgba(232, 168, 56, 0.3);
+    position: absolute;
+    bottom: -28px;
+    right: 2px;
+    line-height: 1;
+  }
+
+  /* ── Footer / Seal ── */
+  .ornament-divider {
+    text-align: center;
+    margin: 36px 0 20px;
+    color: var(--torchlight);
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    opacity: 0.5;
+  }
+
+  .footer {
+    text-align: center;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    color: var(--dim-text);
+    line-height: 1.4;
+    padding-bottom: 20px;
+  }
+
+  .footer .credits {
+    margin-bottom: 6px;
+  }
+
+  .footer .next-session {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #b8aa96;
+  }
+
+  /* ── Version Badge ── */
+  .version-badge {
+    text-align: center;
+    margin: 28px 0;
+  }
+
+  .version-badge .tag {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 20px;
+    color: var(--jello-green);
+    text-shadow:
+      0 0 8px rgba(125, 223, 100, 0.5),
+      0 0 24px rgba(125, 223, 100, 0.2);
+    background: rgba(45, 45, 68, 0.6);
+    border: 1.5px solid rgba(125, 223, 100, 0.3);
+    border-radius: 6px;
+    padding: 12px 24px;
+  }
+
+  .version-badge .label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    color: var(--dim-text);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     1. TITLE BLOCK
+     ═══════════════════════════════════════════════════════ -->
+<header class="title-block">
+  <div class="program-name">Quest Craft</div>
+  <div class="session-number">Session 5</div>
+  <div class="session-subtitle">Showcase &mdash; The Final Push</div>
+  <div class="meta">[DATE TBD] &nbsp;|&nbsp; Ethan, Eins, Nathan &amp; Andrew</div>
+  <div class="meta" style="margin-top: 4px; font-size: 12px; color: #8a7e6a;">From code to display board &mdash; exhibition ready</div>
+</header>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     2. THE HOOK
+     ═══════════════════════════════════════════════════════ -->
+<div class="hook">
+  <div class="headline">Today, the team built their exhibition booth, told their learning story, and practiced showing it to the world.</div>
+  <div class="supporting">The game is done. The board is built. They&rsquo;re ready for Illuminate.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     VERSION BADGE
+     ═══════════════════════════════════════════════════════ -->
+<div class="version-badge">
+  <div class="tag">v1.0</div>
+  <div class="label">Code freeze &mdash; the game is officially finished</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PHOTO PLACEHOLDER — Board building
+     ═══════════════════════════════════════════════════════ -->
+<!-- Replace with actual Session 5 photo after the session -->
+<!--
+<div class="photo-section">
+  <img src="images/team-photos/session-5-board-building.jpg" alt="The team assembling their exhibition display board">
+  <div class="photo-caption">Hands-on &mdash; assembling the display board that tells their story</div>
+</div>
+-->
+
+<!-- ═══════════════════════════════════════════════════════
+     4. WHAT THEY DID TODAY
+     ═══════════════════════════════════════════════════════ -->
+<h2>What They Did Today</h2>
+<ul class="quest-list">
+  <li><strong>Final polish pass</strong> &mdash; quick playthrough, verified all Session 4 bugs are fixed, made last-minute tuning adjustments.</li>
+  <li><strong>Built the exhibition display board</strong> &mdash; physically assembled a tri-fold board with printed materials, artwork, photos, Build Records, and hand-lettered labels. This is the centerpiece of their Illuminate exhibit.</li>
+  <li><strong>Told their learning stories</strong> &mdash; each kid wrote a structured reflection using an Illuminate-aligned format (PMI, Bridge, or Freeze Frame), answering 8 questions about their inquiry journey.</li>
+  <li><strong>Practiced the exhibition demo</strong> &mdash; rehearsed greeting visitors, explaining the game and how they built it, helping people play, and answering the big questions: &ldquo;How did you build this?&rdquo; and &ldquo;What did you learn?&rdquo;</li>
+  <li><strong>Code freeze: v1.0</strong> &mdash; tagged the final version of the game. No more changes. It&rsquo;s done.</li>
+</ul>
+
+<!-- ═══════════════════════════════════════════════════════
+     5. SKILLS UNLOCKED
+     ═══════════════════════════════════════════════════════ -->
+<h2>Skills Unlocked</h2>
+<div class="skill-card">
+  <div class="name">Metacognition &amp; Reflection</div>
+  <div class="detail">Articulated not just what they learned, but <em>how</em> they learned it. Connecting experiences to insights is a skill that transfers to every subject.</div>
+</div>
+<div class="skill-card">
+  <div class="name">Exhibition Design</div>
+  <div class="detail">Designed a physical display that tells a story: combining printed materials, original artwork, handwritten elements, and photos into a cohesive narrative about their process.</div>
+</div>
+<div class="skill-card">
+  <div class="name">Public Speaking &amp; Demo Skills</div>
+  <div class="detail">Practiced explaining complex work to strangers. The ability to stand in front of your work and say &ldquo;here&rsquo;s what we did and why it matters&rdquo; is a lifelong skill.</div>
+</div>
+<div class="skill-card">
+  <div class="name">Shipping a Product</div>
+  <div class="detail">Experienced the full arc from idea to finished product: Dream &rarr; Design &rarr; Build &rarr; Test &rarr; Ship. Most adults never finish a project this completely. They did it in 5 sessions.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     6. LEARNING STORIES
+     ═══════════════════════════════════════════════════════ -->
+<h2>Their Learning Stories</h2>
+<div class="reflections">
+  <!-- Replace with actual quotes after Session 5 -->
+  <div class="kid"><strong>Eins:</strong> &ldquo;[Session 5 learning story TBD]&rdquo;</div>
+  <div class="kid"><strong>Ethan:</strong> &ldquo;[Session 5 learning story TBD]&rdquo;</div>
+  <div class="kid"><strong>Nathan:</strong> &ldquo;[Session 5 learning story TBD]&rdquo;</div>
+  <div class="kid"><strong>Andrew:</strong> &ldquo;[Session 5 learning story TBD]&rdquo;</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PHOTO PLACEHOLDER — Completed board
+     ═══════════════════════════════════════════════════════ -->
+<!-- Replace with actual Session 5 photo after the session -->
+<!--
+<div class="photo-section">
+  <img src="images/team-photos/session-5-completed-board.jpg" alt="The completed exhibition display board with game running on screen behind it">
+  <div class="photo-caption">Exhibition ready &mdash; the complete display with game running behind it</div>
+</div>
+-->
+
+<!-- ═══════════════════════════════════════════════════════
+     7. ILLUMINATE CONNECTION
+     ═══════════════════════════════════════════════════════ -->
+<div class="illuminate">
+  <strong>How This Maps to LASD Illuminate:</strong> This session completed all four Illuminate phases. <em>Phase 1</em> (investigate): their inquiry question and plan have been clear since Session 1. <em>Phase 2</em> (discover): Build Records from Session 4 show iterative learning. <em>Phase 3</em> (reflect): today&rsquo;s Learning Stories capture deep, structured reflection on what they learned and how. <em>Phase 4</em> (share): the display board, the live game demo, and practiced presentation skills. From &ldquo;What if kids could build a game with AI?&rdquo; to &ldquo;Here it is &mdash; play it yourself&rdquo; in 5 sessions.
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     THE FULL JOURNEY
+     ═══════════════════════════════════════════════════════ -->
+<h2>The Full Journey</h2>
+<ul class="quest-list">
+  <li><strong>Session 1 &mdash; Dream:</strong> Brainstormed the game concept, named it SPLIT, watched AI generate a playable demo in 10 minutes</li>
+  <li><strong>Session 2 &mdash; Design:</strong> Designed every detail across 7 documents, integrated Andrew&rsquo;s artwork into game assets</li>
+  <li><strong>Between sessions:</strong> Claude built the complete game from their designs &mdash; 15 floors, 5 bosses, ~13,000 lines of code</li>
+  <li><strong>Session 4 &mdash; Playtest:</strong> Found and fixed dozens of bugs, tuned the game feel, documented the process, set up AI testing</li>
+  <li><strong>Session 5 &mdash; Showcase:</strong> Built the display board, wrote learning stories, practiced the demo, froze the code at v1.0</li>
+</ul>
+
+<!-- ═══════════════════════════════════════════════════════
+     9. CLOSING QUOTE
+     ═══════════════════════════════════════════════════════ -->
+<div class="closing-quote">
+  They started with an idea and ended with a game, a display board, and a story about how four kids and an AI built something real. See you at Illuminate, March 27.
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     10. FOOTER / SEAL
+     ═══════════════════════════════════════════════════════ -->
+<div class="ornament-divider">&#9670; &#9670; &#9670;</div>
+
+<footer class="footer">
+  <div class="credits">Quest Craft &nbsp;|&nbsp; Built by Ethan (9), Eins (11), Nathan (9) &amp; Andrew (11) &nbsp;|&nbsp; AI-Assisted Game Development &nbsp;|&nbsp; LASD Illuminate 2026</div>
+  <div class="next-session">March 27, 2026 &mdash; LASD Illuminate Inquiry Exhibition &mdash; 4:00&ndash;7:00 PM</div>
+</footer>
+
+</body>
+</html>
