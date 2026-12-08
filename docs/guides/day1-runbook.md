@@ -9,7 +9,7 @@
 | Item | Value |
 |------|-------|
 | Pi IP | `100.118.252.70` (Tailscale) |
-| Pi user / pass | `mark` / `quest2026` |
+| Pi user / pass | `mark` / `ask a grown-up` |
 | VS Code host | `mark@100.118.252.70` → select **Linux** |
 | Claude command | `cd ~/quest-craft && claude` |
 | Tailscale auth key | See [local-credentials.md](../onboarding/local-credentials.md) |
@@ -34,7 +34,7 @@
 1. Kids sit down, open laptops
 2. Connect to **guest WiFi** (see printed credentials sheet)
 3. Open **Tailscale** → should auto-connect (auth key pre-installed)
-4. Open **VS Code** → Remote-SSH → type `mark@100.118.252.70` → password: `quest2026` → select **Linux**
+4. Open **VS Code** → Remote-SSH → type `mark@100.118.252.70` → password: `ask a grown-up` → select **Linux**
 5. Open terminal in VS Code → `cd ~/quest-craft && claude`
 6. Reference: [Getting Started](../onboarding/getting-started.md)
 
@@ -88,7 +88,7 @@
 
 | Problem | Fix |
 |---------|-----|
-| VS Code can’t connect | Check Tailscale is running on kid’s laptop, try password `quest2026` |
+| VS Code can’t connect | Check Tailscale is running on kid’s laptop, try password `ask a grown-up` |
 | "Connection refused" | Pi may need reboot: `ssh mark@100.118.252.70 "sudo reboot"`, wait 30s |
 | Controller not working | Re-pair Bluetooth on Pi, restart `spark.py` |
 | Claude not responding | Check internet on Pi, restart: `claude` |

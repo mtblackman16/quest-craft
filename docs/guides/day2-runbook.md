@@ -9,7 +9,7 @@
 | Item | Value |
 |------|-------|
 | Pi IP | `100.118.252.70` (Tailscale) |
-| Pi user / pass | `mark` / `quest2026` |
+| Pi user / pass | `mark` / `ask a grown-up` |
 | VS Code host | `mark@100.118.252.70` → select **Linux** |
 | Claude command | `cd ~/quest-craft && claude` |
 | Spark demo | `python3 game/spark.py` |
@@ -242,7 +242,7 @@ bluetoothctl connect 60:1A:C7:B7:72:9F
 | Photo upload fails in VS Code | Make sure VS Code is connected via Remote SSH. Try dragging the file into the file explorer panel. |
 | Pillow not installed | `pip install Pillow` on the Pi |
 | Spark demo crashes | Check terminal for error. Common: missing asset file. Re-run. |
-| Kid's laptop can't connect | Check Tailscale, try password `quest2026`, see Day 1 troubleshooting |
+| Kid's laptop can't connect | Check Tailscale, try password `ask a grown-up`, see Day 1 troubleshooting |
 | Claude not responding | Check internet on Pi. `source ~/.bashrc` then `claude` |
 | VNC not showing game | Make sure game is running on the Pi's display, not through SSH. Export `DISPLAY=:0` before running. |
 

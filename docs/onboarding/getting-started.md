@@ -17,7 +17,7 @@ If you haven't installed these yet, see `docs/guides/prerequisites.md`.
 3. Type "Remote-SSH: Connect to Host"
 4. Type `mark@100.118.252.70` and press Enter
 5. **IMPORTANT:** When asked to select the platform, choose **Linux** (the Pi runs Linux, not Windows!)
-6. Enter the password when asked: `quest2026`
+6. Enter the password when asked: `ask a grown-up`
 7. Wait for VS Code to set up (first time takes about a minute — it's installing on the Pi)
 
 ## Step 2: Open Quest Craft
@@ -62,7 +62,7 @@ Claude will ask you questions about your game idea. Just talk! There are no wron
 |-------|-------|
 | Host | **mark@100.118.252.70** |
 | Username | **mark** |
-| Password | **quest2026** |
+| Password | **ask a grown-up** |
 | Platform | **Linux** (when VS Code asks!) |
 | Project folder | `/home/mark/quest-craft` |
 
@@ -93,7 +93,7 @@ Claude will ask you questions about your game idea. Just talk! There are no wron
 - Ask Mark for help
 
 ### "Permission denied"
-- Check your password is `quest2026` (all lowercase, no spaces)
+- Check your password is `ask a grown-up` (all lowercase, no spaces)
 - Make sure you typed **mark@100.118.252.70** as the host
 
 ### VS Code asks for platform — what do I pick?
